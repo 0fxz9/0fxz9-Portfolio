@@ -234,10 +234,16 @@
   var groupVisitTargets = [$('#group-visits-total'), $('#group-visits-summary')].filter(function (target) { return !!target; });
   var numberFormat = new Intl.NumberFormat('en-US');
   var statsBusy = false, groupStatsBusy = false, followerBusy = false;
-  function apiJson(url) {
+  function apiJson(url, attempt) {
+    attempt = attempt || 0;
     return fetch('https://proxy.cors.dev/' + url, { cache: 'no-store', credentials: 'omit' }).then(function (response) {
       if (!response.ok) throw new Error('Roblox stats request failed');
       return response.json();
+    }).catch(function (error) {
+      if (attempt >= 2) throw error;
+      return new Promise(function (resolve) { window.setTimeout(resolve, 350 * (attempt + 1)); }).then(function () {
+        return apiJson(url, attempt + 1);
+      });
     });
   }
   function updateLiveStats() {
