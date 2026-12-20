@@ -21,7 +21,7 @@ A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. 
 - Skills include translation and availability to sign NDAs.
 - Languages: Spanish, English, and Portuguese.
 - Full-time availability, UTC−5.
-- Live game stats for Abyss refresh every 15 seconds; group data refreshes once per minute with concurrent requests through the public CORS proxy.
+- Live game stats for Abyss refresh every 15 seconds; group data refreshes every 30 seconds with concurrent requests through the public CORS proxy.
 - Community reviews submitted through GitHub; only closed, approved review issues are shown on the site.
 
 ## Review moderation
