@@ -335,37 +335,92 @@
   }
 
   function reviewField(body, label) {
-    var escaped = label.replace(/[()]/g, '\\$&');
-    var match = String(body || '').match(new RegExp('^###\\s*' + escaped + '\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)', 'im'));
-    return match ? match[1].trim() : '';
+    var lines = String(body || '').replace(/\\r\\n?/g, '\\n').split('\\n');
+    var contentStart = -1;
+    for (var i = 0; i < lines.length; i++) {
+      var header = lines[i].match(/^###\\s+(.+?)\\s*$/);
+      if (header && header[1].trim() === label) { contentStart = i + 1; break; }
+    }
+    if (contentStart < 0) return '';
+    var content = [], insideFence = false;
+    for (var j = contentStart; j < lines.length; j++) {
+      if (/^\\s*`{3}/.test(lines[j])) insideFence = !insideFence;
+      if (!insideFence && /^###\\s+/.test(lines[j])) break;
+      content.push(lines[j]);
+    }
+    return content.join('\\n').trim();
   }
+  function reviewRobloxUsername(body) {
+    var value = reviewField(body, 'Roblox username')
+      || reviewField(body, 'Public identifier (Roblox, Discord, or city/country)');
+    value = value.replace(/^@/, '').trim();
+    return /^[A-Za-z0-9_]{3,20}$/.test(value) ? value : '';
+  }
+  var robloxProfileCache = Object.create(null);
+  function lookupRobloxProfile(username) {
+    var key = username.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(robloxProfileCache, key)) return robloxProfileCache[key];
+    var lookup = apiJson('https://users.roblox.com/v1/users/search?keyword=' + encodeURIComponent(username) + '&limit=10').then(function (result) {
+      var users = result && Array.isArray(result.data) ? result.data : [];
+      var exact = users.filter(function (user) {
+        return user && typeof user.name === 'string' && user.name.toLowerCase() === key && /^\\d+$/.test(String(user.id));
+      })[0];
+      if (!exact) return null;
+      return 'https://www.roblox.com/users/' + String(exact.id) + '/profile';
+    }).then(function (profileUrl) {
+      if (profileUrl) robloxProfileCache[key] = Promise.resolve(profileUrl);
+      else delete robloxProfileCache[key];
+      return profileUrl;
+    }).catch(function () {
+      delete robloxProfileCache[key];
+      return null;
+    });
+    robloxProfileCache[key] = lookup;
+    return lookup;
+  }
+  var reviewsBusy = false;
   function updateReviews() {
     var reviewList = $('#review-list'), reviewsStatus = $('#reviews-status');
-    if (!reviewList || !reviewsStatus) return;
+    if (!reviewList || !reviewsStatus || reviewsBusy) return;
+    reviewsBusy = true;
+    reviewList.setAttribute('aria-busy', 'true');
+    var controller = new AbortController();
+    var timeoutId = window.setTimeout(function () { controller.abort(); }, API_TIMEOUT_MS);
     fetch('https://api.github.com/repos/0fxz9/0fxz9-Portfolio/issues?state=closed&per_page=100&sort=updated&direction=desc', {
       headers: { Accept: 'application/vnd.github+json' },
-      cache: 'no-store'
+      cache: 'no-store',
+      signal: controller.signal
     }).then(function (response) {
       if (!response.ok) throw new Error('Review list request failed');
       return response.json();
+    }).finally(function () {
+      window.clearTimeout(timeoutId);
     }).then(function (issues) {
       var approved = (Array.isArray(issues) ? issues : []).filter(function (issue) {
-        return !issue.pull_request && issue.state === 'closed' && /^\[Portfolio review\]/i.test(issue.title || '');
+        return !issue.pull_request && issue.state === 'closed' && /^\\[Portfolio review\\]/i.test(issue.title || '');
       }).map(function (issue) {
         var publication = reviewField(issue.body, 'Publication');
+        var legacyConsent = /-\\s*\\[x\\]\\s*I agree that this review and identifier may be published if approved\\./i.test(publication);
+        var currentConsent = /-\\s*\\[x\\]\\s*I agree that my Roblox username and review may be shown on the portfolio if approved\\./i.test(publication);
         var review = reviewField(issue.body, 'Your review')
-          .replace(/^\x60{3}(?:text)?\s*\r?\n([\s\S]*?)\r?\n\x60{3}$/i, '$1')
+          .replace(/^\\x60{3}(?:text)?[ \\t]*\\r?\\n([\\s\\S]*?)\\r?\\n\\x60{3}\\s*$/i, '$1')
           .trim();
         return {
           issue: issue,
-          consent: /-\s*\[x\]\s*I agree that this review and identifier may be published if approved\./i.test(publication),
-          name: reviewField(issue.body, 'Display name'),
-          identifier: reviewField(issue.body, 'Public identifier (Roblox, Discord, or city/country)'),
+          consent: legacyConsent || currentConsent,
+          username: reviewRobloxUsername(issue.body),
           review: review
         };
       }).filter(function (item) {
-        return item.issue.state_reason === 'completed' && item.consent && item.name && item.identifier && item.review;
+        return item.issue.state_reason === 'completed' && item.consent && item.username && item.review;
       });
+      return Promise.all(approved.map(function (item) {
+        return lookupRobloxProfile(item.username).then(function (profileUrl) {
+          item.profileUrl = profileUrl;
+          return item;
+        });
+      }));
+    }).then(function (approved) {
       while (reviewList.firstChild) reviewList.removeChild(reviewList.firstChild);
       approved.forEach(function (item) {
         var card = document.createElement('article');
@@ -374,24 +429,37 @@
         tag.className = 'num';
         tag.textContent = 'APPROVED REVIEW';
         var name = document.createElement('h3');
-        name.textContent = item.name;
         var identity = document.createElement('p');
         identity.className = 'meta review-identity';
-        identity.textContent = item.identifier;
+        identity.textContent = 'Roblox account';
+        if (item.profileUrl) {
+          var nameLink = document.createElement('a');
+          nameLink.href = item.profileUrl;
+          nameLink.target = '_blank';
+          nameLink.rel = 'noopener noreferrer';
+          nameLink.style.color = 'inherit';
+          nameLink.style.textDecoration = 'none';
+          nameLink.textContent = item.username;
+          name.appendChild(nameLink);
+        } else {
+          name.textContent = item.username;
+        }
         var quote = document.createElement('p');
         quote.className = 'review-quote';
         quote.textContent = item.review;
-        var source = document.createElement('a');
-        source.className = 'review-source';
-        source.href = item.issue.html_url;
-        source.target = '_blank';
-        source.rel = 'noopener noreferrer';
-        source.textContent = 'View original ↗';
         card.appendChild(tag);
         card.appendChild(name);
         card.appendChild(identity);
         card.appendChild(quote);
-        card.appendChild(source);
+        if (item.profileUrl) {
+          var profileLink = document.createElement('a');
+          profileLink.className = 'review-source';
+          profileLink.href = item.profileUrl;
+          profileLink.target = '_blank';
+          profileLink.rel = 'noopener noreferrer';
+          profileLink.textContent = 'Roblox profile ↗';
+          card.appendChild(profileLink);
+        }
         reviewList.appendChild(card);
       });
       reviewList.setAttribute('aria-busy', 'false');
@@ -401,7 +469,7 @@
     }).catch(function () {
       reviewList.setAttribute('aria-busy', 'false');
       reviewsStatus.textContent = 'Approved reviews are temporarily unavailable. You can still submit a review.';
-    });
+    }).finally(function () { reviewsBusy = false; });
   }
   updateLiveStats(); updateCommunityStats(); updateReviews();
   window.setInterval(updateLiveStats, 15000);
