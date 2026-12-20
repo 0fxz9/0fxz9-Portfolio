@@ -5,21 +5,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Reviews appear on the portfolio only after approval. The display name and public identifier will be visible if approved.
+        This creates a public GitHub issue. Your Roblox username and review are visible to everyone while pending and may appear on the portfolio if approved. Do not share Discord handles or private contact information.
   - type: input
-    id: display_name
+    id: roblox_username
     attributes:
-      label: Display name
-      description: The name you want displayed with your review.
-      placeholder: Your name or Roblox username
-    validations:
-      required: true
-  - type: input
-    id: public_identifier
-    attributes:
-      label: Public identifier (Roblox, Discord, or city/country)
-      description: Enter a Roblox or Discord username, or city/country only. This is self-reported. Do not enter an exact address.
-      placeholder: Roblox username, Discord username, or city/country
+      label: Roblox username
+      description: Enter your exact Roblox username so I can verify the account.
+      placeholder: Roblox username
     validations:
       required: true
   - type: textarea
@@ -36,5 +28,5 @@ body:
     attributes:
       label: Publication
       options:
-        - label: I agree that this review and identifier may be published if approved.
+        - label: I agree that my Roblox username and review may be shown on the portfolio if approved.
           required: true
