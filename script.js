@@ -405,7 +405,7 @@
   }
   updateLiveStats(); updateCommunityStats(); updateReviews();
   window.setInterval(updateLiveStats, 15000);
-  window.setInterval(updateCommunityStats, 60000);
+  window.setInterval(updateCommunityStats, 30000);
   window.setInterval(updateReviews, 300000);
 
   /* Connected particle background */
