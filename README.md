@@ -21,12 +21,12 @@ A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. 
 - Skills include translation and availability to sign NDAs.
 - Languages: Spanish, English, and Portuguese.
 - Full-time availability, UTC−5.
-- Live stats for Abyss, group sizes, and group game visits; refreshed once per minute through a public CORS proxy.
+- Live game stats for Abyss refresh every 15 seconds; group data refreshes once per minute with concurrent requests through the public CORS proxy.
 - Community reviews submitted through GitHub; only closed, approved review issues are shown on the site.
 
 ## Review moderation
 
-Visitors submit reviews through a GitHub issue form and need a GitHub account. The display name and self-reported Roblox/Discord username or city/country are public if approved. To approve a review, edit its issue if needed and close it; to hide one, reopen it; to remove one permanently, delete its issue.
+Visitors submit reviews through a GitHub issue form and need a GitHub account. The display name and self-reported Roblox/Discord username or city/country are public if approved. Use the [review moderation queue](https://github.com/0fxz9/0fxz9-Portfolio/issues?q=is%3Aissue%20is%3Aopen%20%22Portfolio%20review%22) (GitHub sign-in and repository write access required). Open issues are pending. Choose **Close as completed** to approve a review; choose **Close as not planned** to reject it. Only completed, consented reviews are published. Delete an issue to remove it permanently.
 
 ## Files
 

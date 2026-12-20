@@ -219,11 +219,20 @@
   var groupVisitTargets = [$('#group-visits-total'), $('#group-visits-summary')].filter(function (target) { return !!target; });
   var numberFormat = new Intl.NumberFormat('en-US');
   var statsBusy = false, groupStatsBusy = false;
+  var API_TIMEOUT_MS = 8000;
   function apiJson(url, attempt) {
     attempt = attempt || 0;
-    return fetch('https://proxy.cors.dev/' + url, { cache: 'no-store', credentials: 'omit' }).then(function (response) {
+    var controller = new AbortController();
+    var timeoutId = window.setTimeout(function () { controller.abort(); }, API_TIMEOUT_MS);
+    return fetch('https://proxy.cors.dev/' + url, {
+      cache: 'no-store',
+      credentials: 'omit',
+      signal: controller.signal
+    }).then(function (response) {
       if (!response.ok) throw new Error('Roblox stats request failed');
       return response.json();
+    }).finally(function () {
+      window.clearTimeout(timeoutId);
     }).catch(function (error) {
       if (attempt >= 2) throw error;
       return new Promise(function (resolve) { window.setTimeout(resolve, 350 * (attempt + 1)); }).then(function () {
@@ -231,6 +240,7 @@
       });
     });
   }
+
   function updateLiveStats() {
     if (statsBusy || !liveCards.length) return;
     statsBusy = true;
@@ -257,43 +267,61 @@
         if (updated && game.updated) updated.textContent = 'Last game update: ' + new Date(game.updated).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
       });
       statsStatus.textContent = foundCount === liveCards.length
-        ? 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' · refreshes every minute'
+        ? 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' · refreshes every 15 seconds'
         : 'Some public game stats are unavailable right now.';
     }).catch(function () {
-      liveCards.forEach(function (card) { card.querySelectorAll('[data-stat]').forEach(function (target) { target.textContent = 'Unavailable'; }); });
       statsStatus.textContent = 'Live game stats are temporarily unavailable.';
     }).finally(function () { statsBusy = false; });
+  }
+  function fetchGroupGames(groupId) {
+    var baseUrl = 'https://games.roblox.com/v2/groups/' + groupId + '/games?accessFilter=2&limit=100&sortOrder=Asc';
+    function readPage(cursor, games, pageNumber) {
+      var url = baseUrl + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '');
+      return apiJson(url).then(function (page) {
+        if (!page || !Array.isArray(page.data)) throw new Error('Group games response was invalid');
+        games = games.concat(page.data);
+        if (!page.nextPageCursor) return { data: games, complete: true };
+        if (pageNumber >= 10) return { data: games, complete: false };
+        return readPage(page.nextPageCursor, games, pageNumber + 1);
+      });
+    }
+    return readPage('', [], 1);
   }
   function updateCommunityStats() {
     if (groupStatsBusy || !groupCards.length) return;
     groupStatsBusy = true;
     var roleRequest = apiJson('https://groups.roblox.com/v2/users/1347211978/groups/roles').catch(function () { return { data: [] }; });
-    var groupResults = Promise.resolve({ groups: [], games: [] });
-    groupCards.forEach(function (card) {
-      groupResults = groupResults.then(function (results) {
-        return apiJson('https://groups.roblox.com/v1/groups/' + card.dataset.groupId).catch(function () { return null; }).then(function (group) {
-          results.groups.push(group);
-          return apiJson('https://games.roblox.com/v2/groups/' + card.dataset.groupId + '/games?accessFilter=2&limit=100&sortOrder=Asc').catch(function () { return null; }).then(function (page) {
-            results.games.push(page);
-            return results;
-          });
-        });
+    var groupRequests = groupCards.map(function (card) {
+      return Promise.all([
+        apiJson('https://groups.roblox.com/v1/groups/' + card.dataset.groupId).catch(function () { return null; }),
+        fetchGroupGames(card.dataset.groupId).catch(function () { return null; })
+      ]).then(function (results) {
+        return { group: results[0], games: results[1] };
       });
     });
-    Promise.all([roleRequest, groupResults]).then(function (results) {
-      var roles = results[0].data || [], groups = results[1].groups, groupGames = results[1].games, combinedVisits = 0;
-      var completeGameData = true;
+    Promise.all([roleRequest, Promise.all(groupRequests)]).then(function (results) {
+      var roles = results[0].data || [], groupData = results[1], combinedVisits = 0;
+      var completeGameData = true, seenGames = Object.create(null);
       groupCards.forEach(function (card, index) {
-        var group = groups[index], roleTarget = card.querySelector('[data-group-role]'), membersTarget = card.querySelector('[data-group-members]');
+        var record = groupData[index], group = record.group, games = record.games;
+        var roleTarget = card.querySelector('[data-group-role]');
+        var membersTarget = card.querySelector('[data-group-members]');
         if (membersTarget) membersTarget.textContent = group && group.memberCount != null ? numberFormat.format(group.memberCount) : 'Unavailable';
         if (roleTarget) {
-          var membership = roles.filter(function (entry) { return String(entry.group.id) === card.dataset.groupId; })[0];
-          if (membership) roleTarget.textContent = membership.role.name;
+          var membership = roles.filter(function (entry) {
+            return entry.group && String(entry.group.id) === card.dataset.groupId;
+          })[0];
+          if (membership && membership.role) roleTarget.textContent = membership.role.name;
           else roleTarget.hidden = true;
         }
-        var page = groupGames[index];
-        if (!page || !Array.isArray(page.data)) completeGameData = false;
-        else page.data.forEach(function (game) { combinedVisits += Number(game.placeVisits) || 0; });
+        if (!games || !Array.isArray(games.data) || !games.complete) completeGameData = false;
+        else games.data.forEach(function (game) {
+          var gameId = String(game.id || '');
+          if (gameId && !seenGames[gameId]) {
+            seenGames[gameId] = true;
+            combinedVisits += Number(game.placeVisits) || 0;
+          }
+        });
       });
       var displayValue = completeGameData ? numberFormat.format(combinedVisits) : 'Unavailable';
       groupVisitTargets.forEach(function (target) { target.textContent = displayValue; });
@@ -305,6 +333,7 @@
       groupVisitTargets.forEach(function (target) { target.textContent = 'Unavailable'; });
     }).finally(function () { groupStatsBusy = false; });
   }
+
   function reviewField(body, label) {
     var escaped = label.replace(/[()]/g, '\\$&');
     var match = String(body || '').match(new RegExp('^###\\s*' + escaped + '\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)', 'im'));
@@ -323,13 +352,20 @@
       var approved = (Array.isArray(issues) ? issues : []).filter(function (issue) {
         return !issue.pull_request && issue.state === 'closed' && /^\[Portfolio review\]/i.test(issue.title || '');
       }).map(function (issue) {
+        var publication = reviewField(issue.body, 'Publication');
+        var review = reviewField(issue.body, 'Your review')
+          .replace(/^\x60{3}(?:text)?\s*\r?\n([\s\S]*?)\r?\n\x60{3}$/i, '$1')
+          .trim();
         return {
           issue: issue,
+          consent: /-\s*\[x\]\s*I agree that this review and identifier may be published if approved\./i.test(publication),
           name: reviewField(issue.body, 'Display name'),
           identifier: reviewField(issue.body, 'Public identifier (Roblox, Discord, or city/country)'),
-          review: reviewField(issue.body, 'Your review')
+          review: review
         };
-      }).filter(function (item) { return item.name && item.identifier && item.review; });
+      }).filter(function (item) {
+        return item.issue.state_reason === 'completed' && item.consent && item.name && item.identifier && item.review;
+      });
       while (reviewList.firstChild) reviewList.removeChild(reviewList.firstChild);
       approved.forEach(function (item) {
         var card = document.createElement('article');
@@ -368,7 +404,7 @@
     });
   }
   updateLiveStats(); updateCommunityStats(); updateReviews();
-  window.setInterval(updateLiveStats, 60000);
+  window.setInterval(updateLiveStats, 15000);
   window.setInterval(updateCommunityStats, 60000);
   window.setInterval(updateReviews, 300000);
 
