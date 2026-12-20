@@ -165,6 +165,7 @@
   };
   var panel = $('#device-panel'), pt = $('#pt'), pd = $('#pd'), deviceIntro = $('#device-intro'), deviceSpecs = $('#device-specs');
   function setDevice(k) {
+    deviceIntro.textContent = info[k].intro;
     panel.classList.add('swap');
     setTimeout(function () {
       pt.textContent = info[k].title;
