@@ -451,7 +451,9 @@
         card.appendChild(quote);
         if (item.profileUrl) {
           var profileLink = document.createElement('a');
-          profileLink.className = 'review-source';
+          profileLink.className = 'btn btn-sm review-source';
+          profileLink.style.color = '#111316';
+          profileLink.style.textDecoration = 'none';
           profileLink.href = item.profileUrl;
           profileLink.target = '_blank';
           profileLink.rel = 'noopener noreferrer';
