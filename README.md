@@ -4,7 +4,7 @@ A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. 
 
 ## Publish with GitHub Pages
 
-1. Open this repository's **Settings → Pages**.
+1. Open the repository’s **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Select branch `main` and folder `/ (root)`, then save.
 4. Once GitHub Pages finishes deploying, visit <https://0fxz9.github.io/0fxz9-Portfolio/>.
@@ -15,11 +15,12 @@ A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. 
 - 500+ distinct Roblox games tested through QA Central.
 - Tester of the Month (TOTM) at QA Central in late 2025.
 - NDA QA testing for a Roblox experience by Deep Spirit Games.
-- Test devices: ASUS TUF Gaming A15 (8 GB RAM) and POCO X4 Pro 5G (8 GB RAM, 256 GB storage).
+- Additional testing and project operations on Jet Fighters, including former admin and Jira admin work.
+- Complete laptop and mobile test specs, with device names omitted from the portfolio.
 - QA tools: Roblox Studio, Jira, Google Docs, GitHub, and in-game tools such as developer consoles.
-- Languages: Spanish, English, Portuguese, and Italian.
+- Languages: Spanish, English, and Portuguese.
 - Full-time availability, UTC−5.
-- Live stats for Abyss and QA Course: visits, current players, favorites, votes, and server capacity; refreshed once per minute through a public CORS proxy.
+- Live stats for Abyss, group sizes, group game visits, and Roblox followers; refreshed once per minute through a public CORS proxy.
 
 ## Files
 

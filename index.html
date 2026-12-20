@@ -25,38 +25,189 @@
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
   <header class="nav" id="nav">
     <a class="logo" href="#home">0fxz9<span>.</span></a>
     <nav id="site-nav" aria-label="Primary navigation">
-      <a href="#qa">QA</a><a href="#experience">Experience</a><a href="#live-stats">Live stats</a><a href="#report">Reports</a><a href="#skills">Skills</a><a href="#devices">Devices</a><a href="#contact">Contact</a>
+      <a href="#qa">QA</a>
+      <a href="#experience">Experience</a>
+      <a href="#live-stats">Game stats</a>
+      <a href="#groups">Groups</a>
+      <a href="#report">Reports</a>
+      <a href="#skills">Skills</a>
+      <a href="#devices">Devices</a>
+      <a href="#contact">Contact</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
     <a class="btn btn-sm magnetic nav-cta" href="#contact">Contact ↗</a>
   </header>
+
   <main>
+    <!-- HERO -->
     <section class="hero" id="home">
       <p class="eyebrow reveal">QUALITY ASSURANCE PORTFOLIO</p>
-      <h1 class="reveal"><span class="line">I find the issues that</span><span class="line grad">affect your game.</span></h1>
-      <p class="lead reveal">I’m <strong>0fxz9</strong>, a <span id="typed" class="typed"></span><span class="caret" aria-hidden="true">|</span><br>Testing Roblox experiences since 2022, I write reproducible bug reports and support release quality from a player-focused perspective.</p>
-      <div class="cta reveal"><a class="btn magnetic" href="#experience">View experience ↘</a><a class="btn btn-ghost magnetic" href="#contact">Get in touch ↗</a></div>
-      <div class="stats reveal"><div><b data-count="4" data-suffix="+">0</b><span>years of experience</span></div><div><b data-count="2">0</b><span>test devices</span></div><div><b data-count="4">0</b><span>languages spoken</span></div></div>
+      <h1 class="reveal">
+        <span class="line">I find the issues that</span>
+        <span class="line grad">affect your game.</span>
+      </h1>
+      <p class="lead reveal">
+        I’m <strong>0fxz9</strong>, a <span id="typed" class="typed"></span><span class="caret" aria-hidden="true">|</span><br>
+        Testing Roblox experiences since 2022, I write reproducible bug reports and support release quality from a player-focused perspective.
+      </p>
+      <div class="cta reveal">
+        <a class="btn magnetic" href="#experience">View experience ↘</a>
+        <a class="btn btn-ghost magnetic" href="#contact">Get in touch ↗</a>
+      </div>
+      <div class="stats reveal">
+        <div><b data-count="4" data-suffix="+">0</b><span>years of QA experience</span></div>
+        <div><b id="followers-count">Loading…</b><span>Roblox followers</span></div>
+        <div><b id="group-visits-total">Loading…</b><span>visits across selected teams</span></div>
+      </div>
     </section>
-    <div class="marquee" aria-hidden="true"><div class="track"><span>Gameplay testing</span><i>✦</i><span>Bug reporting</span><i>✦</i><span>Regression testing</span><i>✦</i><span>Cross-platform</span><i>✦</i><span>Player experience</span><i>✦</i><span>Gameplay testing</span><i>✦</i><span>Bug reporting</span><i>✦</i><span>Regression testing</span><i>✦</i><span>Cross-platform</span><i>✦</i><span>Player experience</span><i>✦</i></div></div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Gameplay testing</span><i>✦</i><span>Bug reporting</span><i>✦</i><span>Regression testing</span><i>✦</i><span>Cross-platform</span><i>✦</i><span>Player experience</span><i>✦</i>
+        <span>Gameplay testing</span><i>✦</i><span>Bug reporting</span><i>✦</i><span>Regression testing</span><i>✦</i><span>Cross-platform</span><i>✦</i><span>Player experience</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- QA -->
     <section id="qa">
-      <p class="eyebrow reveal">01 · QA APPROACH</p><h2 class="reveal">Quality is part of the experience.</h2><p class="sub reveal">I assess how a game should feel and identify issues that can affect play.</p>
-      <div class="grid3"><article class="card tilt reveal"><span class="num">01</span><h3>Gameplay testing</h3><p>I review mechanics, progression, and player-facing behavior to identify issues before release.</p></article><article class="card tilt reveal"><span class="num">02</span><h3>Clear reporting</h3><p>I document reproduction steps, expected and actual results, evidence, and severity so developers can act on each report.</p></article><article class="card tilt reveal"><span class="num">03</span><h3>Regression and verification</h3><p>I verify fixes and check for regressions in related gameplay and systems.</p></article></div>
+      <p class="eyebrow reveal">01 · QA APPROACH</p>
+      <h2 class="reveal">Quality is part of the experience.</h2>
+      <p class="sub reveal">I assess how a game should feel and identify issues that can affect play.</p>
+      <div class="grid3">
+        <article class="card tilt reveal">
+          <span class="num">01</span>
+          <h3>Gameplay testing</h3>
+          <p>I review mechanics, progression, and player-facing behavior to identify issues before release.</p>
+        </article>
+        <article class="card tilt reveal">
+          <span class="num">02</span>
+          <h3>Clear reporting</h3>
+          <p>I document reproduction steps, expected and actual results, evidence, and severity so developers can act on each report.</p>
+        </article>
+        <article class="card tilt reveal">
+          <span class="num">03</span>
+          <h3>Regression and verification</h3>
+          <p>I verify fixes and check for regressions in related gameplay and systems.</p>
+        </article>
+      </div>
     </section>
+
+    <!-- EXPERIENCE -->
     <section id="experience">
-      <p class="eyebrow reveal">02 · EXPERIENCE</p><h2 class="reveal">Selected QA experience.</h2><p class="sub reveal">Testing Roblox experiences since 2022, with 500+ distinct games tested through QA Central.</p>
-      <div class="grid3"><article class="card reveal"><span class="num">ROBLOX · NDA QA</span><h3>Abyss</h3><p>QA tester for an experience by <a href="https://www.roblox.com/communities/34898222/Deep-Spirit-Games" target="_blank" rel="noopener noreferrer">Deep Spirit Games</a>. Project details remain confidential under NDA.</p><p><a href="https://www.roblox.com/games/127794225497302/" target="_blank" rel="noopener noreferrer">View the Roblox experience ↗</a></p></article><article class="card reveal"><span class="num">500+ DISTINCT GAMES</span><h3>QA Central</h3><p>Tested more than 500 distinct Roblox games through <a href="https://www.roblox.com/communities/15153861/QA-Central" target="_blank" rel="noopener noreferrer">QA Central</a>.</p><p><strong>Tester of the Month (TOTM)</strong><br>Late 2025</p></article></div>
+      <p class="eyebrow reveal">02 · EXPERIENCE</p>
+      <h2 class="reveal">Selected QA experience.</h2>
+      <p class="sub reveal">Testing Roblox experiences since 2022, with 500+ distinct games tested through QA Central.</p>
+      <div class="grid3">
+        <article class="card reveal featured-experience">
+          <span class="num">MOST IMPORTANT GAME · NDA TESTER</span>
+          <h3>Abyss</h3>
+          <p>Quality assurance for an experience by Deep Spirit Games. Project details remain confidential under NDA.</p>
+          <a class="btn btn-sm magnetic" href="https://www.roblox.com/games/127794225497302/" target="_blank" rel="noopener noreferrer">Open experience ↗</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">QA &amp; PROJECT OPERATIONS</span>
+          <h3>Jet Fighters</h3>
+          <p>Previously an administrator and Jira administrator; currently contributing as a tester.</p>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/games/135120283261057/Jet-Fighters" target="_blank" rel="noopener noreferrer">Open experience ↗</a>
+        </article>
+      </div>
+      <div class="experience-note card reveal">
+        <span class="num">QA CENTRAL · 500+ DISTINCT GAMES</span>
+        <p>Tested more than 500 distinct Roblox games through QA Central. Awarded <strong>Tester of the Month (TOTM)</strong> in late 2025.</p>
+      </div>
     </section>
+
+    <!-- LIVE ROBLOX STATS -->
     <section id="live-stats">
-      <p class="eyebrow reveal">03 · LIVE ROBLOX STATS</p><h2 class="reveal">Public game activity.</h2><p class="sub reveal">Lifetime visits, current players, favorites, and votes for the linked community games. Counts refresh every 60 seconds.</p>
-      <div class="live-summary reveal"><div><span class="live-label">Combined lifetime visits</span><strong id="total-visits">Loading…</strong></div><span class="live-status" id="stats-status" role="status" aria-live="polite">Loading public Roblox stats…</span></div>
-      <div class="grid3 live-grid"><article class="card live-card reveal" data-universe-id="8144728961"><div class="live-card-top"><span class="live-indicator" aria-hidden="true"></span><span>PUBLIC ROBLOX DATA</span></div><h3><a href="https://www.roblox.com/games/127794225497302/" target="_blank" rel="noopener noreferrer">Abyss ↗</a></h3><p class="meta">DEEP SPIRIT GAMES</p><dl class="live-metrics"><div><dt>Lifetime visits</dt><dd data-stat="visits">Loading…</dd></div><div><dt>Playing now</dt><dd data-stat="playing">Loading…</dd></div><div><dt>Favorites</dt><dd data-stat="favoritedCount">Loading…</dd></div><div><dt>Upvotes</dt><dd data-stat="upVotes">Loading…</dd></div><div><dt>Downvotes</dt><dd data-stat="downVotes">Loading…</dd></div><div><dt>Server capacity</dt><dd data-stat="maxPlayers">Loading…</dd></div></dl><p class="live-updated" data-stat="updated">Last game update: Loading…</p></article><article class="card live-card reveal" data-universe-id="5585202556"><div class="live-card-top"><span class="live-indicator" aria-hidden="true"></span><span>PUBLIC ROBLOX DATA</span></div><h3><a href="https://www.roblox.com/games/16169440570/" target="_blank" rel="noopener noreferrer">QA Course ↗</a></h3><p class="meta">QA CENTRAL COMMUNITY GAME</p><dl class="live-metrics"><div><dt>Lifetime visits</dt><dd data-stat="visits">Loading…</dd></div><div><dt>Playing now</dt><dd data-stat="playing">Loading…</dd></div><div><dt>Favorites</dt><dd data-stat="favoritedCount">Loading…</dd></div><div><dt>Upvotes</dt><dd data-stat="upVotes">Loading…</dd></div><div><dt>Downvotes</dt><dd data-stat="downVotes">Loading…</dd></div><div><dt>Server capacity</dt><dd data-stat="maxPlayers">Loading…</dd></div></dl><p class="live-updated" data-stat="updated">Last game update: Loading…</p></article></div>
-      <p class="stats-source">Source: Roblox public game data.</p>
+      <p class="eyebrow reveal">03 · LIVE GAME STATS</p>
+      <h2 class="reveal">Abyss, live.</h2>
+      <p class="sub reveal">Current public activity for the featured game, refreshed every 60 seconds.</p>
+      <div class="live-summary reveal">
+        <div>
+          <span class="live-label">Group game visits across selected teams</span>
+          <strong id="group-visits-summary">Loading…</strong>
+        </div>
+        <span class="live-status" id="stats-status" role="status" aria-live="polite">Loading public Roblox stats…</span>
+      </div>
+      <div class="grid3 live-grid">
+        <article class="card live-card reveal" data-universe-id="8144728961">
+          <div class="live-card-top"><span class="live-indicator" aria-hidden="true"></span><span>PUBLIC ROBLOX DATA</span></div>
+          <h3>Abyss</h3>
+          <p class="meta">MOST IMPORTANT GAME · DEEP SPIRIT GAMES</p>
+          <dl class="live-metrics">
+            <div><dt>Lifetime visits</dt><dd data-stat="visits">Loading…</dd></div>
+            <div><dt>Playing now</dt><dd data-stat="playing">Loading…</dd></div>
+            <div><dt>Favorites</dt><dd data-stat="favoritedCount">Loading…</dd></div>
+            <div><dt>Upvotes</dt><dd data-stat="upVotes">Loading…</dd></div>
+            <div><dt>Downvotes</dt><dd data-stat="downVotes">Loading…</dd></div>
+            <div><dt>Server capacity</dt><dd data-stat="maxPlayers">Loading…</dd></div>
+          </dl>
+          <p class="live-updated" data-stat="updated">Last game update: Loading…</p>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/games/127794225497302/" target="_blank" rel="noopener noreferrer">Open game ↗</a>
+        </article>
+      </div>
+      <p class="stats-source">Public game and group data from Roblox.</p>
     </section>
-    <section id="report"><p class="eyebrow reveal">04 · REPORTING</p><h2 class="reveal">Clear bug reports support efficient fixes.</h2><div class="report reveal" aria-label="Illustrative bug report example"><div class="report-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><code>BUG-EXAMPLE · illustrative format</code><span class="sev">Severity: High</span></div><pre><code><b>Title:</b>   Inventory menu stops responding after equipping an item on mobile
+
+    <!-- GROUPS -->
+    <section id="groups">
+      <p class="eyebrow reveal">04 · GROUPS &amp; TEAMS</p>
+      <h2 class="reveal">Roblox communities.</h2>
+      <p class="sub reveal">Live community sizes, verified tester roles where listed, and quick links to group games.</p>
+      <div class="grid3 group-grid">
+        <article class="card group-card reveal" data-group-id="34898222">
+          <span class="num">ROBLOX COMMUNITY</span><h3>Deep Spirit Games</h3>
+          <div class="group-meta"><strong data-group-members>Loading…</strong><span>members</span><span class="group-role" data-group-role>Tester</span></div>
+          <details class="group-games"><summary>Games</summary><div class="game-links"><a href="https://www.roblox.com/games/127794225497302/" target="_blank" rel="noopener noreferrer">Abyss ↗</a></div></details>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/communities/34898222/Deep-Spirit-Games" target="_blank" rel="noopener noreferrer">Open group ↗</a>
+        </article>
+        <article class="card group-card reveal" data-group-id="9803749">
+          <span class="num">ROBLOX COMMUNITY</span><h3>Cublem</h3>
+          <div class="group-meta"><strong data-group-members>Loading…</strong><span>members</span></div>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/communities/9803749/Cublem" target="_blank" rel="noopener noreferrer">Open group ↗</a>
+        </article>
+        <article class="card group-card reveal" data-group-id="3065943">
+          <span class="num">ROBLOX COMMUNITY</span><h3>Sane Studios</h3>
+          <div class="group-meta"><strong data-group-members>Loading…</strong><span>members</span><span class="group-role" data-group-role>Testers</span></div>
+          <details class="group-games"><summary>Games</summary><div class="game-links"><a href="https://www.roblox.com/games/10144248052/" target="_blank" rel="noopener noreferrer">Breaking Mania ↗</a></div></details>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/communities/3065943/Sane-Studios" target="_blank" rel="noopener noreferrer">Open group ↗</a>
+        </article>
+        <article class="card group-card reveal" data-group-id="34504236">
+          <span class="num">ROBLOX COMMUNITY</span><h3>Funstream</h3>
+          <div class="group-meta"><strong data-group-members>Loading…</strong><span>members</span><span class="group-role" data-group-role>Tester</span></div>
+          <details class="group-games"><summary>Games</summary><div class="game-links"><a href="https://www.roblox.com/games/84402061711337/" target="_blank" rel="noopener noreferrer">Vacuum Everything ↗</a><a href="https://www.roblox.com/games/135120283261057/Jet-Fighters" target="_blank" rel="noopener noreferrer">Jet Fighters ↗</a><a href="https://www.roblox.com/games/73766412116156/" target="_blank" rel="noopener noreferrer">Kick and Break ↗</a></div></details>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/communities/34504236/Funstream" target="_blank" rel="noopener noreferrer">Open group ↗</a>
+        </article>
+        <article class="card group-card reveal" data-group-id="34956705">
+          <span class="num">ROBLOX COMMUNITY</span><h3>cake’s studio</h3>
+          <div class="group-meta"><strong data-group-members>Loading…</strong><span>members</span><span class="group-role" data-group-role>Tester</span></div>
+          <details class="group-games"><summary>Games</summary><div class="game-links"><a href="https://www.roblox.com/games/121863832018517/" target="_blank" rel="noopener noreferrer">Grow Up ↗</a></div></details>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/communities/34956705/cakes-studio" target="_blank" rel="noopener noreferrer">Open group ↗</a>
+        </article>
+        <article class="card group-card reveal" data-group-id="15153861">
+          <span class="num">500+ GAMES TESTED · TOTM 2025</span><h3>QA Central</h3>
+          <div class="group-meta"><strong data-group-members>Loading…</strong><span>members</span></div>
+          <details class="group-games"><summary>Games</summary><div class="game-links"><a href="https://www.roblox.com/games/16169440570/" target="_blank" rel="noopener noreferrer">QA Course ↗</a></div></details>
+          <a class="btn btn-sm btn-ghost magnetic" href="https://www.roblox.com/communities/15153861/QA-Central" target="_blank" rel="noopener noreferrer">Open group ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ILLUSTRATIVE REPORT -->
+    <section id="report">
+      <p class="eyebrow reveal">05 · REPORTING</p>
+      <h2 class="reveal">Clear bug reports support efficient fixes.</h2>
+      <div class="report reveal" aria-label="Illustrative bug report example">
+        <div class="report-head">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <code>BUG-EXAMPLE · illustrative format</code>
+          <span class="sev">Severity: High</span>
+        </div>
+        <pre><code><b>Title:</b>   Inventory menu stops responding after equipping an item on mobile
 <b>Platform:</b> Mobile · Android
 <b>Steps to reproduce:</b>
   1. Join a new session
@@ -65,13 +216,70 @@
 <b>Actual result:</b>   The menu stops responding and the camera remains locked
 <b>Expected result:</b> The menu opens normally
 <b>Frequency:</b> 5/5 attempts
-<b>Evidence:</b>  video and console logs attached</code></pre></div></section>
-    <section id="skills"><p class="eyebrow reveal">05 · SKILLS</p><h2 class="reveal">What I bring to a project.</h2><div class="chips reveal"><span>QA Testing</span><span>Bug reporting</span><span>Gameplay testing</span><span>Regression testing</span><span>Cross-platform</span><span>Clear communication</span><span>Player experience</span></div><h3 class="mini reveal">Tools</h3><div class="chips outline reveal"><span>Roblox Studio</span><span>Jira</span><span>Google Docs</span><span>GitHub</span><span>In-game tools, including developer consoles</span></div></section>
-    <section id="devices"><p class="eyebrow reveal">06 · TEST DEVICES</p><h2 class="reveal">Current test devices.</h2><p class="sub reveal">Laptop and mobile hardware used for QA testing.</p><div class="devices reveal"><div class="tabs" role="tablist" aria-label="Test devices"><button class="tab active" id="tab-laptop" type="button" role="tab" aria-selected="true" aria-controls="device-panel" tabindex="0" data-d="laptop">Laptop</button><button class="tab" id="tab-mobile" type="button" role="tab" aria-selected="false" aria-controls="device-panel" tabindex="-1" data-d="mobile">Mobile</button></div><div class="panel" id="device-panel" role="tabpanel" aria-labelledby="tab-laptop" tabindex="0"><h3 id="pt">ASUS TUF Gaming A15</h3><p id="pd">8 GB RAM · 15.6-inch display</p></div><p class="device-sources">Manufacturer specifications: <a href="https://www.asus.com/ca-en/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a15-2024/techspec/" target="_blank" rel="noopener noreferrer">ASUS TUF Gaming A15</a> · <a href="https://www.mi.com/es/product/poco-x4-pro-5g/specs/" target="_blank" rel="noopener noreferrer">POCO X4 Pro 5G</a>.</p></div></section>
-    <section id="about"><p class="eyebrow reveal">07 · ABOUT</p><h2 class="reveal">A focused QA approach.</h2><p class="sub reveal">I enjoy QA testing and the problem-solving involved in making game experiences more reliable.</p><div class="grid3"><article class="card tilt reveal"><span class="num">+4</span><h3>QA experience</h3><p>4+ years testing Roblox experiences and supporting clear, repeatable quality checks.</p></article><article class="card tilt reveal"><span class="num">LANGUAGES</span><h3>Languages</h3><p>Spanish, English, Portuguese, and Italian.</p></article><article class="card tilt reveal"><span class="num">UTC−5</span><h3>Availability</h3><p>Available for full-time QA work. Time zone: UTC−5.</p></article></div></section>
-    <section id="contact" class="contact"><p class="eyebrow reveal">08 · CONTACT</p><h2 class="reveal big">Have a project in mind?</h2><p class="sub reveal">Available full-time for QA projects, team collaboration, and professional conversations.</p><div class="cta reveal"><button class="btn magnetic" id="copyDiscord" data-copy="cwavess" aria-label="Copy Discord username cwavess">Discord: cwavess <small id="copyState" role="status" aria-live="polite">Copy</small></button><a class="btn btn-ghost magnetic" href="https://www.roblox.com/users/1347211978/profile" target="_blank" rel="noopener">Roblox: 0fxz9 ↗</a></div></section>
+<b>Evidence:</b>  video and console logs attached</code></pre>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <p class="eyebrow reveal">06 · SKILLS</p>
+      <h2 class="reveal">What I bring to a project.</h2>
+      <div class="chips reveal">
+        <span>QA Testing</span><span>Bug reporting</span><span>Gameplay testing</span><span>Regression testing</span><span>Cross-platform</span><span>Clear communication</span><span>Player experience</span>
+      </div>
+      <h3 class="mini reveal">Tools</h3>
+      <div class="chips outline reveal">
+        <span>Roblox Studio</span><span>Jira</span><span>Google Docs</span><span>GitHub</span><span>In-game tools, including developer consoles</span>
+      </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section id="devices">
+      <p class="eyebrow reveal">07 · TEST DEVICES</p>
+      <h2 class="reveal">Hardware I test on.</h2>
+      <p class="sub reveal">Mobile testing matters because phones are among the most-used devices, and their smaller screens expose layout, input, and readability issues.</p>
+      <div class="devices reveal">
+        <div class="tabs" role="tablist" aria-label="Test devices">
+          <button class="tab active" id="tab-laptop" type="button" role="tab" aria-selected="true" aria-controls="device-panel" tabindex="0" data-d="laptop">Laptop</button>
+          <button class="tab" id="tab-mobile" type="button" role="tab" aria-selected="false" aria-controls="device-panel" tabindex="-1" data-d="mobile">Mobile</button>
+        </div>
+        <div class="panel" id="device-panel" role="tabpanel" aria-labelledby="tab-laptop" tabindex="0">
+          <h3 id="pt">Laptop</h3>
+          <p id="pd">A full-size setup for desktop and performance testing.</p>
+          <dl class="device-specs" id="device-specs"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="eyebrow reveal">08 · ABOUT</p>
+      <h2 class="reveal">A focused QA approach.</h2>
+      <p class="sub reveal">I enjoy QA testing and the problem-solving involved in making game experiences more reliable.</p>
+      <div class="grid3">
+        <article class="card tilt reveal"><span class="num">+4</span><h3>QA experience</h3><p>4+ years testing Roblox experiences and supporting clear, repeatable quality checks.</p></article>
+        <article class="card tilt reveal"><span class="num">LANGUAGES</span><h3>Languages</h3><p>Spanish, English, and Portuguese.</p></article>
+        <article class="card tilt reveal"><span class="num">UTC−5</span><h3>Availability</h3><p>Available for full-time QA work. Time zone: UTC−5.</p></article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <p class="eyebrow reveal">09 · CONTACT</p>
+      <h2 class="reveal big">Have a project in mind?</h2>
+      <p class="sub reveal">Available full-time for QA projects, team collaboration, and professional conversations.</p>
+      <div class="cta reveal">
+        <button class="btn magnetic" id="copyDiscord" data-copy="cwavess" aria-label="Copy Discord username cwavess">Discord: cwavess <small id="copyState" role="status" aria-live="polite">Copy</small></button>
+        <a class="btn btn-ghost magnetic" href="https://www.roblox.com/users/1347211978/profile" target="_blank" rel="noopener">Roblox: 0fxz9 ↗</a>
+      </div>
+    </section>
   </main>
-  <footer><span>© <span id="year"></span> 0fxz9</span><a href="#home">Back to top ↑</a></footer>
+
+  <footer>
+    <span>© <span id="year"></span> 0fxz9</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
