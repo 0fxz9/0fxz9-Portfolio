@@ -335,25 +335,23 @@
   }
 
   function reviewField(body, label) {
-    var lines = String(body || '').replace(/\\r\\n?/g, '\\n').split('\\n');
+    var lines = String(body || '').replace(/\r\n?/g, '\n').split('\n');
     var contentStart = -1;
     for (var i = 0; i < lines.length; i++) {
-      var header = lines[i].match(/^###\\s+(.+?)\\s*$/);
+      var header = lines[i].match(/^###\s+(.+?)\s*$/);
       if (header && header[1].trim() === label) { contentStart = i + 1; break; }
     }
     if (contentStart < 0) return '';
     var content = [], insideFence = false;
     for (var j = contentStart; j < lines.length; j++) {
-      if (/^\\s*`{3}/.test(lines[j])) insideFence = !insideFence;
-      if (!insideFence && /^###\\s+/.test(lines[j])) break;
+      if (/^\s*\x60{3}/.test(lines[j])) insideFence = !insideFence;
+      if (!insideFence && /^###\s+/.test(lines[j])) break;
       content.push(lines[j]);
     }
-    return content.join('\\n').trim();
+    return content.join('\n').trim();
   }
   function reviewRobloxUsername(body) {
-    var value = reviewField(body, 'Roblox username')
-      || reviewField(body, 'Public identifier (Roblox, Discord, or city/country)');
-    value = value.replace(/^@/, '').trim();
+    var value = reviewField(body, 'Roblox username').replace(/^@/, '').trim();
     return /^[A-Za-z0-9_]{3,20}$/.test(value) ? value : '';
   }
   var robloxProfileCache = Object.create(null);
@@ -363,7 +361,7 @@
     var lookup = apiJson('https://users.roblox.com/v1/users/search?keyword=' + encodeURIComponent(username) + '&limit=10').then(function (result) {
       var users = result && Array.isArray(result.data) ? result.data : [];
       var exact = users.filter(function (user) {
-        return user && typeof user.name === 'string' && user.name.toLowerCase() === key && /^\\d+$/.test(String(user.id));
+        return user && typeof user.name === 'string' && user.name.toLowerCase() === key && /^\d+$/.test(String(user.id));
       })[0];
       if (!exact) return null;
       return 'https://www.roblox.com/users/' + String(exact.id) + '/profile';
@@ -397,13 +395,13 @@
       window.clearTimeout(timeoutId);
     }).then(function (issues) {
       var approved = (Array.isArray(issues) ? issues : []).filter(function (issue) {
-        return !issue.pull_request && issue.state === 'closed' && /^\\[Portfolio review\\]/i.test(issue.title || '');
+        return !issue.pull_request && issue.state === 'closed' && /^\[Portfolio review\]/i.test(issue.title || '');
       }).map(function (issue) {
         var publication = reviewField(issue.body, 'Publication');
-        var legacyConsent = /-\\s*\\[x\\]\\s*I agree that this review and identifier may be published if approved\\./i.test(publication);
-        var currentConsent = /-\\s*\\[x\\]\\s*I agree that my Roblox username and review may be shown on the portfolio if approved\\./i.test(publication);
+        var legacyConsent = /-\s*\[x\]\s*I agree that this review and identifier may be published if approved\./i.test(publication);
+        var currentConsent = /-\s*\[x\]\s*I agree that my Roblox username and review may be shown on the portfolio if approved\./i.test(publication);
         var review = reviewField(issue.body, 'Your review')
-          .replace(/^\\x60{3}(?:text)?[ \\t]*\\r?\\n([\\s\\S]*?)\\r?\\n\\x60{3}\\s*$/i, '$1')
+          .replace(/^\x60{3}(?:text)?[ \t]*\r?\n([\s\S]*?)\r?\n\x60{3}\s*$/i, '$1')
           .trim();
         return {
           issue: issue,
