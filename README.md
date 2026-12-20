@@ -17,10 +17,16 @@ A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. 
 - NDA QA testing for a Roblox experience by Deep Spirit Games.
 - Additional testing and project operations on Jet Fighters, including former admin and Jira admin work.
 - Complete laptop and mobile test specs, with device names omitted from the portfolio.
-- QA tools: Roblox Studio, Jira, Google Docs, GitHub, and in-game tools such as developer consoles.
+- QA tools: Roblox Studio, Jira, Google Docs, GitHub, MicroProfiler, and in-game tools such as developer consoles.
+- Skills include translation and availability to sign NDAs.
 - Languages: Spanish, English, and Portuguese.
 - Full-time availability, UTC−5.
-- Live stats for Abyss, group sizes, group game visits, and Roblox followers; refreshed once per minute through a public CORS proxy.
+- Live stats for Abyss, group sizes, and group game visits; refreshed once per minute through a public CORS proxy.
+- Community reviews submitted through GitHub; only closed, approved review issues are shown on the site.
+
+## Review moderation
+
+Visitors submit reviews through a GitHub issue form and need a GitHub account. The display name and self-reported Roblox/Discord username or city/country are public if approved. To approve a review, edit its issue if needed and close it; to hide one, reopen it; to remove one permanently, delete its issue.
 
 ## Files
 

@@ -1,5 +1,12 @@
 (function () {
   'use strict';
+  try {
+    var pageUrl = new URL(window.location.href);
+    if (pageUrl.searchParams.has('v')) {
+      pageUrl.searchParams.delete('v');
+      window.history.replaceState(window.history.state, '', pageUrl.pathname + pageUrl.search + pageUrl.hash);
+    }
+  } catch (ignore) {}
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -206,12 +213,12 @@
   });
   setDevice('laptop');
 
-  /* Refresh public Roblox game, group, and follower data every minute. */
+  /* Refresh public Roblox game and group data every minute. */
   var liveCards = $$('.live-card'), groupCards = $$('.group-card[data-group-id]');
-  var statsStatus = $('#stats-status'), followerCount = $('#followers-count');
+  var statsStatus = $('#stats-status');
   var groupVisitTargets = [$('#group-visits-total'), $('#group-visits-summary')].filter(function (target) { return !!target; });
   var numberFormat = new Intl.NumberFormat('en-US');
-  var statsBusy = false, groupStatsBusy = false, followerBusy = false;
+  var statsBusy = false, groupStatsBusy = false;
   function apiJson(url, attempt) {
     attempt = attempt || 0;
     return fetch('https://proxy.cors.dev/' + url, { cache: 'no-store', credentials: 'omit' }).then(function (response) {
@@ -298,17 +305,72 @@
       groupVisitTargets.forEach(function (target) { target.textContent = 'Unavailable'; });
     }).finally(function () { groupStatsBusy = false; });
   }
-  function updateFollowerCount() {
-    if (followerBusy || !followerCount) return;
-    followerBusy = true;
-    apiJson('https://friends.roblox.com/v1/users/1347211978/followers/count').then(function (data) {
-      followerCount.textContent = data.count == null ? 'Unavailable' : numberFormat.format(data.count);
-    }).catch(function () { followerCount.textContent = 'Unavailable'; }).finally(function () { followerBusy = false; });
+  function reviewField(body, label) {
+    var escaped = label.replace(/[()]/g, '\\$&');
+    var match = String(body || '').match(new RegExp('^###\\s*' + escaped + '\\s*\\r?\\n+([\\s\\S]*?)(?=\\r?\\n###\\s|$)', 'im'));
+    return match ? match[1].trim() : '';
   }
-  updateLiveStats(); updateCommunityStats(); updateFollowerCount();
+  function updateReviews() {
+    var reviewList = $('#review-list'), reviewsStatus = $('#reviews-status');
+    if (!reviewList || !reviewsStatus) return;
+    fetch('https://api.github.com/repos/0fxz9/0fxz9-Portfolio/issues?state=closed&per_page=100&sort=updated&direction=desc', {
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-store'
+    }).then(function (response) {
+      if (!response.ok) throw new Error('Review list request failed');
+      return response.json();
+    }).then(function (issues) {
+      var approved = (Array.isArray(issues) ? issues : []).filter(function (issue) {
+        return !issue.pull_request && issue.state === 'closed' && /^\[Portfolio review\]/i.test(issue.title || '');
+      }).map(function (issue) {
+        return {
+          issue: issue,
+          name: reviewField(issue.body, 'Display name'),
+          identifier: reviewField(issue.body, 'Public identifier (Roblox, Discord, or city/country)'),
+          review: reviewField(issue.body, 'Your review')
+        };
+      }).filter(function (item) { return item.name && item.identifier && item.review; });
+      while (reviewList.firstChild) reviewList.removeChild(reviewList.firstChild);
+      approved.forEach(function (item) {
+        var card = document.createElement('article');
+        card.className = 'card review-card';
+        var tag = document.createElement('span');
+        tag.className = 'num';
+        tag.textContent = 'APPROVED REVIEW';
+        var name = document.createElement('h3');
+        name.textContent = item.name;
+        var identity = document.createElement('p');
+        identity.className = 'meta review-identity';
+        identity.textContent = item.identifier;
+        var quote = document.createElement('p');
+        quote.className = 'review-quote';
+        quote.textContent = item.review;
+        var source = document.createElement('a');
+        source.className = 'review-source';
+        source.href = item.issue.html_url;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = 'View original ↗';
+        card.appendChild(tag);
+        card.appendChild(name);
+        card.appendChild(identity);
+        card.appendChild(quote);
+        card.appendChild(source);
+        reviewList.appendChild(card);
+      });
+      reviewList.setAttribute('aria-busy', 'false');
+      reviewsStatus.textContent = approved.length
+        ? numberFormat.format(approved.length) + (approved.length === 1 ? ' approved review.' : ' approved reviews.')
+        : 'No approved reviews yet. Be the first to share feedback.';
+    }).catch(function () {
+      reviewList.setAttribute('aria-busy', 'false');
+      reviewsStatus.textContent = 'Approved reviews are temporarily unavailable. You can still submit a review.';
+    });
+  }
+  updateLiveStats(); updateCommunityStats(); updateReviews();
   window.setInterval(updateLiveStats, 60000);
   window.setInterval(updateCommunityStats, 60000);
-  window.setInterval(updateFollowerCount, 60000);
+  window.setInterval(updateReviews, 300000);
 
   /* Connected particle background */
   var cv = $('#bg'), ctx = cv.getContext('2d'), W, H, pts = [], mouse = { x: -999, y: -999 };
