@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0fxz9 · QA Tester</title>
+  <meta name="description" content="Portfolio de 0fxz9: QA Tester con más de 4 años de experiencia en pruebas de videojuegos.">
+  <meta name="theme-color" content="#0a0a10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#inicio">0fxz9<span>.</span></a>
+    <nav>
+      <a href="#qa">QA</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#reporte">Reportes</a>
+      <a href="#skills">Skills</a>
+      <a href="#dispositivos">Dispositivos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-sm magnetic" href="#contacto">Hablemos ↗</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <p class="eyebrow reveal">PORTFOLIO PERSONAL · QUALITY ASSURANCE</p>
+      <h1 class="reveal">
+        <span class="line">Encuentro lo que</span>
+        <span class="line grad">rompe tu juego.</span>
+      </h1>
+      <p class="lead reveal">
+        Soy <strong>0fxz9</strong>, <span id="typed" class="typed"></span><span class="caret">|</span><br>
+        Más de <strong>4 años</strong> probando experiencias, reportando bugs y cuidando la calidad desde la perspectiva del jugador.
+      </p>
+      <div class="cta reveal">
+        <a class="btn magnetic" href="#experiencias">Ver experiencias ↘</a>
+        <a class="btn btn-ghost magnetic" href="#contacto">Contactarme ↗</a>
+      </div>
+      <div class="stats reveal">
+        <div><b data-count="4" data-suffix="+">0</b><span>años de experiencia</span></div>
+        <div><b data-count="5" data-suffix="">0</b><span>tipos de dispositivo</span></div>
+        <div><b data-count="100" data-suffix="%">0</b><span>foco en el jugador</span></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Gameplay testing</span><i>✦</i><span>Bug reporting</span><i>✦</i><span>Regression testing</span><i>✦</i><span>Cross-platform</span><i>✦</i><span>Player experience</span><i>✦</i>
+        <span>Gameplay testing</span><i>✦</i><span>Bug reporting</span><i>✦</i><span>Regression testing</span><i>✦</i><span>Cross-platform</span><i>✦</i><span>Player experience</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- QA -->
+    <section id="qa">
+      <p class="eyebrow reveal">01 · ESPECIALIDAD</p>
+      <h2 class="reveal">La calidad es parte de la experiencia.</h2>
+      <p class="sub reveal">No se trata solo de encontrar bugs: se trata de entender cómo debería sentirse un juego.</p>
+      <div class="grid3">
+        <article class="card tilt reveal">
+          <span class="num">01</span>
+          <h3>Gameplay testing</h3>
+          <p>Pruebo mecánicas, progresión y comportamiento del jugador para detectar problemas antes del lanzamiento.</p>
+        </article>
+        <article class="card tilt reveal">
+          <span class="num">02</span>
+          <h3>Reportes claros</h3>
+          <p>Pasos para reproducir, resultado esperado vs. actual, evidencia y severidad. Reportes que los devs pueden accionar.</p>
+        </article>
+        <article class="card tilt reveal">
+          <span class="num">03</span>
+          <h3>Regresión y verificación</h3>
+          <p>Confirmo que los arreglos funcionan y que nada más se rompió en el camino.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIAS -->
+    <section id="experiencias">
+      <p class="eyebrow reveal">02 · EXPERIENCIAS</p>
+      <h2 class="reveal">Proyectos en los que he participado.</h2>
+      <p class="sub reveal">Edita estas tarjetas con tus proyectos reales (nombre, plataforma y enlace).</p>
+      <div class="grid3">
+        <!-- EDITA: cambia título, plataforma y enlace -->
+        <a class="card project tilt reveal" href="#" target="_blank" rel="noopener">
+          <div class="thumb"><span>PROYECTO 01</span></div>
+          <h3>Nombre del juego</h3>
+          <p class="meta">ROBLOX · QA TESTING</p>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="card project tilt reveal" href="#" target="_blank" rel="noopener">
+          <div class="thumb t2"><span>PROYECTO 02</span></div>
+          <h3>Nombre del juego</h3>
+          <p class="meta">ROBLOX · QA TESTING</p>
+          <span class="arrow">↗</span>
+        </a>
+        <a class="card project tilt reveal" href="#" target="_blank" rel="noopener">
+          <div class="thumb t3"><span>PROYECTO 03</span></div>
+          <h3>Nombre del juego</h3>
+          <p class="meta">ROBLOX · QA TESTING</p>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- REPORTE EJEMPLO -->
+    <section id="reporte">
+      <p class="eyebrow reveal">03 · CÓMO REPORTO</p>
+      <h2 class="reveal">Un bug bien reportado ya está medio arreglado.</h2>
+      <div class="report reveal">
+        <div class="report-head">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <code>BUG-0123 · ejemplo de formato</code>
+          <span class="sev">Severidad: Alta</span>
+        </div>
+        <pre><code><b>Título:</b>   El inventario no abre tras equipar un ítem en móvil
+<b>Plataforma:</b> Mobile · Android
+<b>Pasos para reproducir:</b>
+  1. Entrar a una partida nueva
+  2. Equipar cualquier ítem del inventario
+  3. Cerrar el menú y volver a abrirlo
+<b>Resultado actual:</b>   El menú no responde y la cámara queda bloqueada
+<b>Resultado esperado:</b> El menú abre normalmente
+<b>Frecuencia:</b> 5/5 intentos
+<b>Evidencia:</b>  video + logs de consola adjuntos</code></pre>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <p class="eyebrow reveal">04 · SKILLS</p>
+      <h2 class="reveal">Lo que aporto a un proyecto.</h2>
+      <div class="chips reveal">
+        <span>QA Testing</span><span>Bug reporting</span><span>Gameplay testing</span><span>Regresión</span><span>Cross-platform</span><span>Comunicación clara</span><span>User experience</span>
+      </div>
+      <h3 class="mini reveal">Herramientas</h3>
+      <div class="chips outline reveal">
+        <!-- EDITA: deja solo las herramientas que usas -->
+        <span>Roblox Studio</span><span>Trello</span><span>Notion</span><span>Google Docs</span><span>GitHub</span><span>Jira</span>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVOS -->
+    <section id="dispositivos">
+      <p class="eyebrow reveal">05 · DISPOSITIVOS</p>
+      <h2 class="reveal">Cada pantalla, cada jugador.</h2>
+      <p class="sub reveal">Selecciona un dispositivo para ver qué reviso en él.</p>
+      <div class="devices reveal">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-d="pc">PC</button>
+          <button class="tab" role="tab" data-d="laptop">Laptop</button>
+          <button class="tab" role="tab" data-d="console">Consola</button>
+          <button class="tab" role="tab" data-d="tablet">Tablet</button>
+          <button class="tab" role="tab" data-d="mobile">Móvil</button>
+        </div>
+        <div class="panel" id="panel">
+          <h3 id="pt"></h3>
+          <p id="pd"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+      <p class="eyebrow reveal">06 · SOBRE MÍ</p>
+      <h2 class="reveal">Un perfil, muchas formas de aportar.</h2>
+      <div class="grid3">
+        <article class="card tilt reveal"><span class="num">+4</span><h3>Años en QA</h3><p>Experiencia probando juegos y mejorando flujos de testing.</p></article>
+        <article class="card tilt reveal"><span class="num">ES</span><h3>Idiomas</h3><p>Escribe aquí tus idiomas (por ejemplo: español nativo, inglés).</p></article>
+        <article class="card tilt reveal"><span class="num">NDA</span><h3>Confidencialidad</h3><p>Disponible para firmar NDAs y manejar información sensible con responsabilidad.</p></article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact">
+      <p class="eyebrow reveal">07 · CONTACTO</p>
+      <h2 class="reveal big">¿Tienes algo en mente?</h2>
+      <p class="sub reveal">Estoy abierto a nuevos proyectos, colaboraciones y conversaciones.</p>
+      <div class="cta reveal">
+        <button class="btn magnetic" id="copyDiscord" data-copy="cwavess">Discord: cwavess <small id="copyState">copiar</small></button>
+        <a class="btn btn-ghost magnetic" href="https://www.roblox.com/search/users?keyword=0fxz9" target="_blank" rel="noopener">Roblox: 0fxz9 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> 0fxz9</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
