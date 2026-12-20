@@ -134,6 +134,7 @@
   var info = {
     laptop: {
       title: 'Laptop',
+      intro: 'Laptop testing covers keyboard and mouse controls, longer sessions, performance checks, and wide desktop layouts.',
       description: 'Desktop QA checks for performance, keyboard input, and full-size layouts.',
       specs: [
         ['Memory', '8 GB DDR5-4800'],
@@ -149,6 +150,7 @@
     },
     mobile: {
       title: 'Mobile',
+      intro: 'Mobile testing covers touch input, compact layouts, readability, and performance on a portable screen.',
       description: 'Phones are among the most-used devices, and smaller screens reveal layout, input, and readability issues.',
       specs: [
         ['Memory', '8 GB LPDDR4X RAM'],
@@ -161,12 +163,13 @@
       ]
     }
   };
-  var panel = $('#device-panel'), pt = $('#pt'), pd = $('#pd'), deviceSpecs = $('#device-specs');
+  var panel = $('#device-panel'), pt = $('#pt'), pd = $('#pd'), deviceIntro = $('#device-intro'), deviceSpecs = $('#device-specs');
   function setDevice(k) {
     panel.classList.add('swap');
     setTimeout(function () {
       pt.textContent = info[k].title;
       pd.textContent = info[k].description;
+      deviceIntro.textContent = info[k].intro;
       deviceSpecs.textContent = '';
       info[k].specs.forEach(function (spec) {
         var item = document.createElement('div'), label = document.createElement('dt'), value = document.createElement('dd');
@@ -201,32 +204,6 @@
     });
   });
   setDevice('laptop');
-
-  /* Copy Discord username */
-  var cb = $('#copyDiscord'), cs = $('#copyState');
-  cb.addEventListener('click', function () {
-    var txt = cb.dataset.copy;
-    function updateState(message) {
-      cs.textContent = message;
-      window.setTimeout(function () { cs.textContent = 'Copy'; }, 1800);
-    }
-    function fallbackCopy() {
-      var field = document.createElement('textarea');
-      field.value = txt;
-      field.setAttribute('readonly', '');
-      field.style.position = 'fixed';
-      field.style.opacity = '0';
-      document.body.appendChild(field);
-      field.select();
-      var copied = false;
-      try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
-      document.body.removeChild(field);
-      updateState(copied ? 'Copied' : 'Copy manually');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { updateState('Copied'); }, fallbackCopy);
-    } else fallbackCopy();
-  });
 
   /* Refresh public Roblox game, group, and follower data every minute. */
   var liveCards = $$('.live-card'), groupCards = $$('.group-card[data-group-id]');
