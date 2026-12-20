@@ -26,7 +26,7 @@ A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. 
 
 ## Review moderation
 
-Visitors submit reviews through a GitHub issue form and need a GitHub account. The display name and self-reported Roblox/Discord username or city/country are public if approved. Use the [review moderation queue](https://github.com/0fxz9/0fxz9-Portfolio/issues?q=is%3Aissue%20is%3Aopen%20%22Portfolio%20review%22) (GitHub sign-in and repository write access required). Open issues are pending. Choose **Close as completed** to approve a review; choose **Close as not planned** to reject it. Only completed, consented reviews are published. Delete an issue to remove it permanently.
+Visitors submit reviews through a public GitHub issue form and need a GitHub account. The required Roblox username and review text are public while pending; Discord and location are not collected. Only approved reviews show on the portfolio. Use the [review moderation queue](https://github.com/0fxz9/0fxz9-Portfolio/issues?q=is%3Aissue%20is%3Aopen%20%22Portfolio%20review%22) (GitHub sign-in and repository write access required). Open issues are pending. **A — Accept:** open a review, click the arrow beside **Close issue**, then choose **Close as completed**. **D — Reject:** choose **Close as not planned**. Closing as completed publishes the review only if consent is checked and the Roblox username and full review are valid. The username links to its exact Roblox profile when found. Delete an issue to remove it permanently.
 
 ## Files
 
