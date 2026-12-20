@@ -1,23 +1,30 @@
-# Portfolio de 0fxz9
+# 0fxz9 · QA Tester Portfolio
 
-Sitio estático (HTML + CSS + JS), listo para GitHub Pages. No necesita instalar nada.
+A static HTML, CSS, and JavaScript portfolio for Roblox quality assurance work. It can be published with GitHub Pages and needs no build step.
 
-## Publicar en GitHub Pages
+## Publish with GitHub Pages
 
-1. Crea un repositorio nuevo en GitHub. Para tener la URL `https://TU-USUARIO.github.io/`, nómbralo exactamente `TU-USUARIO.github.io`.
-2. Sube estos archivos a la raíz del repositorio: `index.html`, `style.css`, `script.js`.
-3. En el repositorio ve a **Settings → Pages**.
-4. En **Build and deployment** elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`. Guarda.
-5. Espera 1–2 minutos y abre `https://TU-USUARIO.github.io/`.
+1. Open this repository's **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/ (root)`, then save.
+4. Once GitHub Pages finishes deploying, visit <https://0fxz9.github.io/0fxz9-Portfolio/>.
 
-## Qué editar
+## Portfolio content
 
-- **Proyectos:** en `index.html`, sección `EXPERIENCIAS`, cambia el nombre del juego y el `href="#"` por el enlace real.
-- **Herramientas:** en la sección `SKILLS`, deja solo las que usas.
-- **Idiomas:** en la sección `SOBRE MÍ`, escribe tus idiomas.
-- **Colores:** variables al inicio de `style.css` (`--a` morado y `--b` verde).
-- **Textos que se escriben solos:** arreglo `roles` en `script.js`.
+- QA testing since 2022.
+- 500+ distinct Roblox games tested through QA Central.
+- Tester of the Month (TOTM) at QA Central in late 2025.
+- NDA QA testing for a Roblox experience by Deep Spirit Games.
+- Test devices: ASUS TUF Gaming A15 (8 GB RAM) and POCO X4 Pro 5G (8 GB RAM, 256 GB storage).
+- QA tools: Roblox Studio, Jira, Google Docs, GitHub, and in-game tools such as developer consoles.
+- Languages: Spanish, English, Portuguese, and Italian.
+- Full-time availability, UTC−5.
+- Live stats for Abyss and QA Course: visits, current players, favorites, votes, and server capacity; refreshed once per minute through a public CORS proxy.
 
-## Efectos incluidos
+## Files
 
-Partículas conectadas que reaccionan al mouse, resplandor que sigue al cursor, barra de progreso, revelado al hacer scroll, texto que se escribe solo, contadores animados, tarjetas con inclinación 3D, botones magnéticos, marquesina infinita y pestañas de dispositivos. Respeta la preferencia "reducir movimiento" del sistema.
+- `index.html` contains page content, metadata, navigation, and the illustrative report.
+- `style.css` contains the visual system and responsive layout.
+- `script.js` adds the interactive effects and accessible device tabs.
+
+The site includes monochrome connected particles, a cursor glow, a scroll progress bar, reveal transitions, a typewriter role line, animated counters, card tilt and spotlight, magnetic buttons, a marquee, live Roblox stats, and device tabs. It supports `prefers-reduced-motion`.
