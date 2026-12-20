@@ -283,14 +283,20 @@
     if (groupStatsBusy || !groupCards.length) return;
     groupStatsBusy = true;
     var roleRequest = apiJson('https://groups.roblox.com/v2/users/1347211978/groups/roles').catch(function () { return { data: [] }; });
-    var memberRequests = groupCards.map(function (card) {
-      return apiJson('https://groups.roblox.com/v1/groups/' + card.dataset.groupId).catch(function () { return null; });
+    var groupResults = Promise.resolve({ groups: [], games: [] });
+    groupCards.forEach(function (card) {
+      groupResults = groupResults.then(function (results) {
+        return apiJson('https://groups.roblox.com/v1/groups/' + card.dataset.groupId).catch(function () { return null; }).then(function (group) {
+          results.groups.push(group);
+          return apiJson('https://games.roblox.com/v2/groups/' + card.dataset.groupId + '/games?accessFilter=2&limit=100&sortOrder=Asc').catch(function () { return null; }).then(function (page) {
+            results.games.push(page);
+            return results;
+          });
+        });
+      });
     });
-    var gameRequests = groupCards.map(function (card) {
-      return apiJson('https://games.roblox.com/v2/groups/' + card.dataset.groupId + '/games?accessFilter=2&limit=100&sortOrder=Asc').catch(function () { return null; });
-    });
-    Promise.all([roleRequest, Promise.all(memberRequests), Promise.all(gameRequests)]).then(function (results) {
-      var roles = results[0].data || [], groups = results[1], groupGames = results[2], combinedVisits = 0;
+    Promise.all([roleRequest, groupResults]).then(function (results) {
+      var roles = results[0].data || [], groups = results[1].groups, groupGames = results[1].games, combinedVisits = 0;
       var completeGameData = true;
       groupCards.forEach(function (card, index) {
         var group = groups[index], roleTarget = card.querySelector('[data-group-role]'), membersTarget = card.querySelector('[data-group-members]');
