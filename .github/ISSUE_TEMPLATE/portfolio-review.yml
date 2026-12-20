@@ -1,0 +1,40 @@
+name: Portfolio review
+description: Share a short review about working with 0fxz9 on Roblox QA.
+title: "[Portfolio review] New review"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reviews appear on the portfolio only after approval. The display name and public identifier will be visible if approved.
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name
+      description: The name you want displayed with your review.
+      placeholder: Your name or Roblox username
+    validations:
+      required: true
+  - type: input
+    id: public_identifier
+    attributes:
+      label: Public identifier (Roblox, Discord, or city/country)
+      description: Enter a Roblox or Discord username, or city/country only. This is self-reported. Do not enter an exact address.
+      placeholder: Roblox username, Discord username, or city/country
+    validations:
+      required: true
+  - type: textarea
+    id: review_text
+    attributes:
+      label: Your review
+      description: Share your experience with my testing, communication, or collaboration.
+      placeholder: Write your review
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: publication_consent
+    attributes:
+      label: Publication
+      options:
+        - label: I agree that this review and identifier may be published if approved.
+          required: true
